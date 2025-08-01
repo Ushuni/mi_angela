@@ -1,48 +1,185 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>Te gustaria iniciar tu mes conmigo?</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet" />
+<title>¿Te gustaría iniciar tu mes conmigo?</title>
 </head>
+
 <body>
-        <div class="container">
-        <div class="tenor-gif-embed" data-postid="2871482820979272488" data-share-method="host" data-aspect-ratio="1.28351" data-width="100%"><a href="https://tenor.com/view/mochi-pet-mochi-cat-cute-squiddy-gif-2871482820979272488">Mochi Pet GIF</a>from <a href="https://tenor.com/search/mochi-gifs">Mochi GIFs</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
 
-        
-        <h1>¿Te gustaria iniciar este nuevo mes conmigo? 🥰</h1>
-        <p>
-                        
-            Mi querida Angela ♥ Eres la persona mas especial del mundo, este nuevo mes, es un mes importante, MES DE CUMPLEAÑOS.
-            
-            Quiero agradecerte por tu existencia, por ser TU, por cada lucha que diste, por no rendirte, por seguir adelante, por ser
-            
-            la gran persona que eres, la gran mujer y maravilloso corazon que formaste; ante todo y todos te PROMETO, cuidarte, protegerte,
-            
-            quererte, mimarte, apoyarte, estar para ti en las buenas y en las malas.  
+<!-- Contenedor para la lluvia de corazones -->
+<div id="rain-container"></div>
+<script>
+  for (let i = 0; i < 30; i++) {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * 100 + 'vw';
+    const duration = 8 + Math.random() * 7;
+    const delay = Math.random() * 15;
+    heart.style.animationDuration = duration + 's';
+    heart.style.animationDelay = delay + 's';
+    document.getElementById('rain-container').appendChild(heart);
+  }
+</script>
+<!-- Botón para controlar música -->
+<button id="audio-toggle" aria-label="Activar/desactivar música">🔈</button>
 
-            
+<!-- Audio de fondo -->
+<audio id="background-audio" loop>
+  <source src="Ricardo Arjona - A La Medida.mp3" type="audio/mp3" />
+  Tu navegador no soporta audio HTML5.
+</audio>
+
+    <div class="container">
+
+         <!-- Nuevo título antes del GIF -->
+        <h2 class="intro-title">UN COMIENZO ESPECIAL PARA UN MES ESPECIAL</h2>
+
+        <!-- GIF -->
+        <div class="tenor-gif-embed" 
+             data-postid="2871482820979272488" 
+             data-share-method="host" 
+             data-aspect-ratio="1.28351" 
+             data-width="100%">
+            <a href="https://tenor.com/view/mochi-pet-mochi-cat-cute-squiddy-gif-2871482820979272488">Mochi Pet GIF</a>
+            from <a href="https://tenor.com/search/mochi-gifs">Mochi GIFs</a>
+        </div>
+        <script async src="https://tenor.com/embed.js"></script>
+
+        <!-- Título -->
+        <h1>¿Te gustaría iniciar este nuevo mes conmigo? 🥰</h1>
+
+        <!-- Primer mensaje -->
+      <div class="mensaje-especial">
+  <p>
+    <center> Mi querida Angela <span class="corazon">♥</span></center><br />
+    Eres la persona más <span class="corazon">especial</span> del mundo. Este nuevo mes es muy importante: <span class="corazon">¡</span> Es el mes de tu <span class="corazon">Cumpleaños!</span><br /><br />
+
+    Quiero agradecerte por tu <span class="corazon">existencia</span> , por ser tú, por cada lucha que diste, por no <span class="corazon">rendirte</span> , por seguir adelante, por ser
+    la gran persona que eres, la gran mujer y el maravilloso <span class="corazon" >corazón</span> que formaste.<br /><br />
+
+    Ante todo y todos, te <strong> <span class="prometo"> PROMETO </span></strong> cuidarte, protegerte, quererte, mimarte, apoyarte, y estar para ti en las buenas y en las malas.
+  </p>
+</div>
+
+        <!-- Segundo mensaje con card view -->
+      <div class="mensaje-especial">
+    <p>
+        En este día tan especial, quiero expresarte todo lo que siento en mi corazón.<br /><br />
+
+        Eres la <span class="resaltado">luz</span> que ilumina mis días más oscuros, la <span class="resaltado">melodía</span> que da ritmo a mi vida. 
+        Cada momento a tu lado es un <span class="resaltado">tesoro</span> que atesoro profundamente.<br /><br />
+
+        Recuerdo la primera vez que te vi <span class="resaltado">sonreír</span>, cómo tu <span class="resaltado">sonrisa</span> iluminó mi ser y cómo desde ese instante supe que quería pasar el resto de mi <span class="corazon">vida</span>  a tu lado.<br /><br />
+
+        Tus <span class="resaltado">ojos</span> reflejan la profundidad del océano y del universo, y en ellos me pierdo cada día. El <span class="corazon">brillo</span>  que tienen me cautiva. 
+        Tu <span class="resaltado">risa</span> es la música más dulce que tengo, y tu <span class="resaltado">corazón</span> es el regalo más valioso que te dio <span class="corazon">Diosito y la vida</span> .<br /><br />
+
+        En este día, quiero <span class="prometo">prometerte</span> que siempre estaré a tu lado, en las buenas y en las malas, apoyándote y construyendo un futuro <span class="corazon">juntos</span>.<br /><br />
+
+        Eres mi <span class="resaltado">inspiración</span>, mi fortaleza y mi razón para ser mejor cada día. Gracias por elegirme, por permitirme estar, <span class="corazon">gracias por ser tú</span>.
+    </p>
+</div>
+        <p class="firma-romantica">Con todo mi cariño,<br />Gonzalo Condori Montaño</p>
 
 
 
 
-        </p>
-        <form>En este día tan especial, quiero expresarte todo lo que siento en mi corazón.
-
-Eres la luz que ilumina mis días más oscuros, la melodía que da ritmo a mi vida. Cada momento a tu lado es un tesoro que atesoro profundamente.
-
-Recuerdo la primera vez que te vi sonreir, cómo tu sonrisa iluminó mi ser y cómo desde ese instante supe que quería pasar el resto de mi vida a tu lado
-
-Tus ojos reflejan la profundidad del océano y del universo, y en ellos me pierdo cada día, el brillo que tienen me cautiva. Tu risa es la música más dulce que tengo, y tu corazónn es el regalo más valioso que te dio la vida.
-
-En este día, quiero prometerte que siempre estaré a tu lado, en las buenas y en las malas, apoyándote y construyendo un futuro juntos.
-
-Eres mi inspiración, mi fortaleza y mi razón para ser mejor cada día. Gracias por elegirme, por permitirme estar, por ser tú.</form>
+        <!-- Botones -->
         <div class="btn">
-            <a href="si.html">SI</a>
-            <a href="no1.html">NO</a>
+            <a href="si.html" class="btn-si">SI</a>
+            <a href="no1.html" class="btn-no">NO</a>
         </div>
     </div>
+
+<script>
+  // Código JS aquí
+
+  // LLUVIA DE CORAZONES
+const rainContainer = document.getElementById('rain-container');
+const numberOfHearts = 30;
+
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+
+  // Posición horizontal aleatoria dentro de la pantalla
+  heart.style.left = Math.random() * 100 + 'vw';
+
+  // Duración y retraso aleatorio para que caigan en diferentes tiempos
+  const duration = 8 + Math.random() * 7; // entre 8 y 15 segundos
+  const delay = Math.random() * 15; // hasta 15 segundos delay
+
+  heart.style.animationDuration = duration + 's';
+  heart.style.animationDelay = delay + 's';
+
+  rainContainer.appendChild(heart);
+
+  // Cuando termina la animación, reiniciamos la posición para loop
+  heart.addEventListener('animationiteration', () => {
+    heart.style.left = Math.random() * 100 + 'vw';
+  });
+}
+
+for (let i = 0; i < numberOfHearts; i++) {
+  createHeart();
+}
+
+ // AUDIO CONTROL CON LOCALSTORAGE
+  const audio = document.getElementById('background-audio');
+  const audioToggle = document.getElementById('audio-toggle');
+
+  // Estado inicial, lee localStorage
+  let isPlaying = localStorage.getItem('audioPlaying') === 'true';
+  let savedTime = parseFloat(localStorage.getItem('audioTime')) || 0;
+
+  // Configura el audio según estado guardado
+  audio.currentTime = savedTime;
+  if (isPlaying) {
+    audio.play().catch(() => {
+      // Si el autoplay falla, espera interacción del usuario
+      isPlaying = false;
+      audioToggle.textContent = '🔈';
+      localStorage.setItem('audioPlaying', 'false');
+    });
+    audioToggle.textContent = '🔊';
+  } else {
+    audioToggle.textContent = '🔈';
+  }
+
+  // Actualiza localStorage continuamente mientras suena para guardar posición
+  audio.addEventListener('timeupdate', () => {
+    localStorage.setItem('audioTime', audio.currentTime);
+  });
+
+  // Maneja el botón para pausar/reproducir
+  audioToggle.addEventListener('click', () => {
+    if (isPlaying) {
+      audio.pause();
+      audioToggle.textContent = '🔈';
+      isPlaying = false;
+    } else {
+      audio.play();
+      audioToggle.textContent = '🔊';
+      isPlaying = true;
+    }
+    localStorage.setItem('audioPlaying', isPlaying.toString());
+  });
+
+  // Opcional: pausar cuando se cambia de pestaña y guardar estado
+ document.addEventListener('visibilitychange', () => {
+    if (document.hidden && isPlaying) {
+      audio.pause();
+      audioToggle.textContent = '🔈';
+      isPlaying = false;
+      localStorage.setItem('audioPlaying', 'false');
+      localStorage.setItem('audioTime', audio.currentTime);
+    }
+  });
+</script>
+    
 </body>
 </html>

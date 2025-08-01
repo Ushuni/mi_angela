@@ -1,20 +1,206 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>Seras mia...</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Juntos...</title>
 </head>
 <body>
+
+    <!-- Contenedor para la lluvia de corazones -->
+<div id="rain-container"></div>
+<script>
+  for (let i = 0; i < 30; i++) {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * 100 + 'vw';
+    const duration = 8 + Math.random() * 7;
+    const delay = Math.random() * 15;
+    heart.style.animationDuration = duration + 's';
+    heart.style.animationDelay = delay + 's';
+    document.getElementById('rain-container').appendChild(heart);
+  }
+</script>
+<!-- Botón para controlar música -->
+<button id="audio-toggle" aria-label="Activar/desactivar música">🔈</button>
+
+<!-- Audio de fondo -->
+<audio id="background-audio" loop>
+  <source src="Ricardo Arjona - A La Medida.mp3" type="audio/mp3" />
+  Tu navegador no soporta audio HTML5.
+</audio>
+
     <div class="container">
-        <div class="tenor-gif-embed" data-postid="21443416" data-share-method="host" data-aspect-ratio="0.95625" data-width="100%"><a href="https://tenor.com/view/white-cat-cats-hell-yeah-cat-gif-21443416">White Cat Cats GIF</a>from <a href="https://tenor.com/search/white+cat-gifs">White Cat GIFs</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
-        <h1>Seras mia a las buenas o a las buenas jejeje 😈  </h1>
-        <div class="btn">
-            <a href="si.html">SI</a>
-            <a href="#" id="btn-random">NO</a>
+        <!-- GIF divertido -->
+        <div class="tenor-gif-embed" 
+             data-postid="21443416" 
+             data-share-method="host" 
+             data-aspect-ratio="0.95625" 
+             data-width="100%">
+            <a href="https://tenor.com/view/white-cat-cats-hell-yeah-cat-gif-21443416">White Cat Cats GIF</a> 
+            from <a href="https://tenor.com/search/white+cat-gifs">White Cat GIFs</a>
+        </div>
+        <script async src="https://tenor.com/embed.js"></script>
+
+        <!-- Título divertido -->
+        <h1>Serás mía, a las buenas o a las buenas, jejeje 😈</h1>
+
+        <!-- Botones -->
+        <div class="btn-container" style="position: relative;">
+            <a href="si.html" class="btn-si">SI</a>
+            <a href="#" id="btn-random" class="btn-no" style="position: fixed; top: 50%; left: 50%;">NO</a>
         </div>
     </div>
-    <script src="script.js"></script>
+
+    <!-- Modal NO -->
+    <div id="modal-no" class="modal-overlay">
+        <div class="modal-content">
+            <p>¡No escaparas o mejor no puedes escapar! 😜</p>
+            <button id="close-modal-no">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('btn-random');
+        const btnSi = document.querySelector('.btn-si');
+        const modalNo = document.getElementById('modal-no');
+        const closeModalNo = document.getElementById('close-modal-no');
+
+        let canMove = true; // bandera para permitir movimiento
+
+        // Función para mover el botón NO dentro de la ventana, sin superponer el botón SI (aprox)
+        function moverBoton() {
+            if (!canMove) return;
+
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+
+            const btnSiRect = btnSi.getBoundingClientRect();
+            const btnNoWidth = btnNo.offsetWidth;
+            const btnNoHeight = btnNo.offsetHeight;
+
+            let newLeft, newTop;
+
+            do {
+                newLeft = Math.floor(Math.random() * (viewportWidth - btnNoWidth));
+                newTop = Math.floor(Math.random() * (viewportHeight - btnNoHeight));
+            } while (
+                // Evitamos superposición con botón SI (comprobación horizontal y vertical)
+                !(newLeft + btnNoWidth < btnSiRect.left || newLeft > btnSiRect.right ||
+                  newTop + btnNoHeight < btnSiRect.top || newTop > btnSiRect.bottom)
+            );
+
+            btnNo.style.left = newLeft + 'px';
+            btnNo.style.top = newTop + 'px';
+
+            canMove = false;
+            setTimeout(() => canMove = true, 1500);
+        }
+
+        btnNo.addEventListener('mouseenter', moverBoton);
+        btnNo.addEventListener('touchstart', moverBoton);
+
+        btnNo.addEventListener('click', (e) => {
+            e.preventDefault();
+            modalNo.classList.add('show');
+        });
+
+        closeModalNo.addEventListener('click', () => {
+            modalNo.classList.remove('show');
+        });
+
+        modalNo.addEventListener('click', (e) => {
+            if (e.target === modalNo) {
+                modalNo.classList.remove('show');
+            }
+        });
+    </script>
 </body>
+<script>
+  // Código JS aquí
+
+  // LLUVIA DE CORAZONES
+const rainContainer = document.getElementById('rain-container');
+const numberOfHearts = 30;
+
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+
+  // Posición horizontal aleatoria dentro de la pantalla
+  heart.style.left = Math.random() * 100 + 'vw';
+
+  // Duración y retraso aleatorio para que caigan en diferentes tiempos
+  const duration = 8 + Math.random() * 7; // entre 8 y 15 segundos
+  const delay = Math.random() * 15; // hasta 15 segundos delay
+
+  heart.style.animationDuration = duration + 's';
+  heart.style.animationDelay = delay + 's';
+
+  rainContainer.appendChild(heart);
+
+  // Cuando termina la animación, reiniciamos la posición para loop
+  heart.addEventListener('animationiteration', () => {
+    heart.style.left = Math.random() * 100 + 'vw';
+  });
+}
+
+for (let i = 0; i < numberOfHearts; i++) {
+  createHeart();
+}
+
+ // AUDIO CONTROL CON LOCALSTORAGE
+  const audio = document.getElementById('background-audio');
+  const audioToggle = document.getElementById('audio-toggle');
+
+  // Estado inicial, lee localStorage
+  let isPlaying = localStorage.getItem('audioPlaying') === 'true';
+  let savedTime = parseFloat(localStorage.getItem('audioTime')) || 0;
+
+  // Configura el audio según estado guardado
+  audio.currentTime = savedTime;
+  if (isPlaying) {
+    audio.play().catch(() => {
+      // Si el autoplay falla, espera interacción del usuario
+      isPlaying = false;
+      audioToggle.textContent = '🔈';
+      localStorage.setItem('audioPlaying', 'false');
+    });
+    audioToggle.textContent = '🔊';
+  } else {
+    audioToggle.textContent = '🔈';
+  }
+
+  // Actualiza localStorage continuamente mientras suena para guardar posición
+  audio.addEventListener('timeupdate', () => {
+    localStorage.setItem('audioTime', audio.currentTime);
+  });
+
+  // Maneja el botón para pausar/reproducir
+  audioToggle.addEventListener('click', () => {
+    if (isPlaying) {
+      audio.pause();
+      audioToggle.textContent = '🔈';
+      isPlaying = false;
+    } else {
+      audio.play();
+      audioToggle.textContent = '🔊';
+      isPlaying = true;
+    }
+    localStorage.setItem('audioPlaying', isPlaying.toString());
+  });
+
+  // Opcional: pausar cuando se cambia de pestaña y guardar estado
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && isPlaying) {
+      audio.pause();
+      audioToggle.textContent = '🔈';
+      isPlaying = false;
+      localStorage.setItem('audioPlaying', 'false');
+      localStorage.setItem('audioTime', audio.currentTime);
+    }
+  });
+</script>
+
 </html>

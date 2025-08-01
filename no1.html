@@ -1,19 +1,152 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>Piensatelo...</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="style.css" />
+  <title>Piénsalo bien...</title>
 </head>
 <body>
-    <div class="container">
-        <div class="tenor-gif-embed" data-postid="18148463711766725559" data-share-method="host" data-aspect-ratio="1.0641" data-width="100%"><a href="https://tenor.com/view/peach-cat-crying-peach-goma-peach-and-goma-mochi-mochi-peach-cat-gif-gif-18148463711766725559">Peach Cat Crying Peach Goma Sticker</a>from <a href="https://tenor.com/search/peach+cat+crying-stickers">Peach Cat Crying Stickers</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
-        <h1>¿Estas Segura? Piensalo bien 😥  </h1>
-        <div class="btn">
-            <a href="si.html">SI</a>
-            <a href="no2.html">NO</a>
-        </div>
+
+    <!-- Contenedor para la lluvia de corazones -->
+<div id="rain-container"></div>
+<script>
+  for (let i = 0; i < 30; i++) {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * 100 + 'vw';
+    const duration = 8 + Math.random() * 7;
+    const delay = Math.random() * 15;
+    heart.style.animationDuration = duration + 's';
+    heart.style.animationDelay = delay + 's';
+    document.getElementById('rain-container').appendChild(heart);
+  }
+</script>
+<!-- Botón para controlar música -->
+<button id="audio-toggle" aria-label="Activar/desactivar música">🔈</button>
+
+<!-- Audio de fondo -->
+<audio id="background-audio" loop>
+  <source src="Ricardo Arjona - A La Medida.mp3" type="audio/mp3" />
+  Tu navegador no soporta audio HTML5.
+</audio>
+
+  <div class="container">
+    <!-- GIF triste y tierno -->
+    <div class="tenor-gif-embed" 
+         data-postid="18148463711766725559" 
+         data-share-method="host" 
+         data-aspect-ratio="1.0641" 
+         data-width="100%">
+      <a href="https://tenor.com/view/peach-cat-crying-peach-goma-peach-and-goma-mochi-mochi-peach-cat-gif-gif-18148463711766725559">
+        Peach Cat Crying
+      </a>
     </div>
+    <script async src="https://tenor.com/embed.js"></script>
+
+    <!-- Título emocional -->
+    <h1>¿Estás segura? 😥</h1>
+
+    <!-- Texto emocional -->
+    <div class="mensaje-especial">
+      <p>
+        Solo quiero que sepas cuánto <strong class="resaltado">significas</strong> para mí...  
+        <span class="corazon">💞</span><br /><br />
+        Si decidiste decir <span class="resaltado">no</span>, no seguire llorando jejeje<br />
+        Mi cariño por ti <strong class="resaltado">es noble</strong>, siempre estaré para ti. 🫶
+      </p>
+    </div>
+
+    <!-- Botones -->
+    <div class="btn">
+      <a href="si.html" class="btn-si">SI</a>
+      <a href="no2.html" class="btn-no">NO</a>
+    </div>
+  </div>
+  <script>
+  // Código JS aquí
+
+  // LLUVIA DE CORAZONES
+const rainContainer = document.getElementById('rain-container');
+const numberOfHearts = 30;
+
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+
+  // Posición horizontal aleatoria dentro de la pantalla
+  heart.style.left = Math.random() * 100 + 'vw';
+
+  // Duración y retraso aleatorio para que caigan en diferentes tiempos
+  const duration = 8 + Math.random() * 7; // entre 8 y 15 segundos
+  const delay = Math.random() * 15; // hasta 15 segundos delay
+
+  heart.style.animationDuration = duration + 's';
+  heart.style.animationDelay = delay + 's';
+
+  rainContainer.appendChild(heart);
+
+  // Cuando termina la animación, reiniciamos la posición para loop
+  heart.addEventListener('animationiteration', () => {
+    heart.style.left = Math.random() * 100 + 'vw';
+  });
+}
+
+for (let i = 0; i < numberOfHearts; i++) {
+  createHeart();
+}
+
+ // AUDIO CONTROL CON LOCALSTORAGE
+  const audio = document.getElementById('background-audio');
+  const audioToggle = document.getElementById('audio-toggle');
+
+  // Estado inicial, lee localStorage
+  let isPlaying = localStorage.getItem('audioPlaying') === 'true';
+  let savedTime = parseFloat(localStorage.getItem('audioTime')) || 0;
+
+  // Configura el audio según estado guardado
+  audio.currentTime = savedTime;
+  if (isPlaying) {
+    audio.play().catch(() => {
+      // Si el autoplay falla, espera interacción del usuario
+      isPlaying = false;
+      audioToggle.textContent = '🔈';
+      localStorage.setItem('audioPlaying', 'false');
+    });
+    audioToggle.textContent = '🔊';
+  } else {
+    audioToggle.textContent = '🔈';
+  }
+
+  // Actualiza localStorage continuamente mientras suena para guardar posición
+  audio.addEventListener('timeupdate', () => {
+    localStorage.setItem('audioTime', audio.currentTime);
+  });
+
+  // Maneja el botón para pausar/reproducir
+  audioToggle.addEventListener('click', () => {
+    if (isPlaying) {
+      audio.pause();
+      audioToggle.textContent = '🔈';
+      isPlaying = false;
+    } else {
+      audio.play();
+      audioToggle.textContent = '🔊';
+      isPlaying = true;
+    }
+    localStorage.setItem('audioPlaying', isPlaying.toString());
+  });
+
+  // Opcional: pausar cuando se cambia de pestaña y guardar estado
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && isPlaying) {
+      audio.pause();
+      audioToggle.textContent = '🔈';
+      isPlaying = false;
+      localStorage.setItem('audioPlaying', 'false');
+      localStorage.setItem('audioTime', audio.currentTime);
+    }
+  });
+</script>
 </body>
 </html>
